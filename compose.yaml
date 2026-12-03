@@ -1,0 +1,21 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: researchmate-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: researchmate
+      POSTGRES_USER: researchmate
+      POSTGRES_PASSWORD: researchmate_local_only
+    ports:
+      - "5432:5432"
+    volumes:
+      - researchmate_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U researchmate -d researchmate"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  researchmate_pgdata:
